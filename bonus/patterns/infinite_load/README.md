@@ -97,7 +97,7 @@ On recoverable failure or successful loading with more results remaining, the sc
 
 The native button does not need `role="button"` or an `aria-label` repeating its visible name. Native list semantics do not need `role="list"`. This is not a disclosure widget, so `aria-expanded` is inappropriate. `aria-controls` is not required for this pattern. The list is not made a live region, avoiding announcements of every newly inserted item. A native list also does not need author-supplied `aria-posinset` or `aria-setsize` here. `role="feed"` would introduce a different interaction model and is not needed for manual loading.
 
-The recoverable error uses the same polite status region rather than an assertive alert. Explicit live-region attributes repeating the implicit properties of `role="status"` are omitted in this minimal example; verify announcement interoperability in testing.
+The recoverable error uses the same polite status region rather than an assertive alert. Explicit live-region attributes repeating the implicit properties of `role="status"` are omitted in this minimal example.
 
 ## Loading, errors and completion
 
@@ -128,24 +128,15 @@ The following mapping identifies relevant requirements and how the implementatio
 | --- | --- | --- |
 | 1.3.1 Info and Relationships | A | Native headings, list, controls and associated checkbox label. |
 | 1.3.2 Meaningful Sequence | A | Logical DOM order; new results are appended in sequence. |
-| 1.4.1 Use of Color | A | Loading, error and completion conveyed using text. |
-| 1.4.3 Contrast (Minimum) | AA | Foreground and background colours chosen for readability; verify ratios. |
-| 1.4.4 Resize Text | AA | Relative text sizing and flexible containers. |
-| 1.4.10 Reflow | AA | Single-column layout designed to reflow without horizontal scrolling. |
-| 1.4.11 Non-text Contrast | AA | Control boundaries and focus indicators; verify applicable contrast. |
-| 1.4.12 Text Spacing | AA | Text can grow without fixed-height clipping. |
+| 1.4.11 Non-text Contrast | AA | Control boundaries and focus indicators. |
 | 2.1.1 Keyboard | A | Native controls are keyboard operable. |
 | 2.1.2 No Keyboard Trap | A | Users can navigate away from the control and list. |
-| 2.4.2 Page Titled | A | Descriptive document title. |
 | 2.4.3 Focus Order | A | Logical order and conditional focus movement to new content. |
-| 2.4.4 Link Purpose (In Context) | A | Descriptive Back to top of results link. |
 | 2.4.6 Headings and Labels | AA | Descriptive headings and control labels. |
 | 2.4.7 Focus Visible | AA | Explicit visible focus styling. |
-| 2.4.11 Focus Not Obscured (Minimum) | AA | No author-created overlays obscuring focused controls. |
 | 2.5.2 Pointer Cancellation | A | Native click activation rather than a custom pointer-down action. |
 | 2.5.3 Label in Name | A | Visible control text is included in accessible names. |
 | 2.5.8 Target Size (Minimum) | AA | Control sizing; check all targets and applicable exceptions. |
-| 3.1.1 Language of Page | A | `lang="en"` on the root element. |
 | 3.2.1 On Focus | A | Focus alone does not trigger loading. |
 | 3.2.2 On Input | A | Checkbox selection does not trigger loading; explicit button activation does. |
 | 4.1.2 Name, Role, Value | A | Native semantics and exposed unavailable state. |
@@ -159,14 +150,13 @@ WCAG does not prescribe a Load more button, `aria-busy`, a 500 ms delay or a par
 - [ ] Verify visible focus on the button, checkbox, footer link and programmatically focused heading.
 - [ ] Verify loading, success and completion announcements with a screen reader; check that focus announcements do not suppress essential feedback.
 - [ ] Verify the first new heading receives focus when the initiating button retains focus.
-- [ ] Read the new items in sequence using screen reader reading commands; test Tab navigation separately (the example results contain no interactive descendants).
-- [ ] Move focus to the checkbox or footer during loading; verify the response does not steal focus. Also test virtual-cursor navigation during loading.
+- [ ] Read the new items in sequence using screen reader reading commands; test Tab navigation separately.
+- [ ] Move focus to the checkbox or footer during loading; verify the response does not steal focus.
 - [ ] Rapidly activate the button during loading; verify there are no duplicates.
 - [ ] Simulate failure; verify existing results and count are unchanged, the error is visible and announced, and retry works.
 - [ ] Reach 15 results; verify the completion message, unavailable state and prevention of further requests.
 - [ ] Reach the footer without loading more results and test the Back to top link.
 - [ ] Disable JavaScript; verify the initial content and explanatory message remain accessible and the non-functional button is hidden.
-- [ ] Test text resize to 200%, reflow at 320 CSS pixels, WCAG text-spacing overrides, contrast, target size and forced-colours mode.
 - [ ] Test pointer and touch activation, including browsers that do not focus buttons on click.
 - [ ] Test representative combinations such as NVDA with Firefox or Chrome, JAWS with Chrome or Edge, VoiceOver with Safari, and TalkBack with Chrome.
 
