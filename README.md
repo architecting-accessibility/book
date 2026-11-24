@@ -31,6 +31,9 @@ The repository provides code examples (organized by chapter), guides, helper scr
   - `accessibility_issue_template` - Accessibility issue reporting: recommended fields and guidance
   - `accessibility_scope_inventory_template` - An XLSX document to help you get started with an accessibility inventory exercise
 
+- `bonus` - Supplementary materials that extend the content of the book, including:
+  - `patterns` - Additional UI patterns not directly covered in the book, with implementation details and accessibility considerations.
+
 ### Disclaimer
 
 > This code is intentionally simple. The goal of this companion is not to provide working code that can be copied over in some production site. Some examples deliberately demonstrate **inaccessible patterns**. These examples are included for educational purposes, **and should not** be used as templates to deploy or copy without review.
@@ -79,6 +82,42 @@ Then open [http://localhost:8000](http://localhost:8000) in your browser and nav
 
 To stop the server, press `Ctrl+C` in your terminal.
 
+## Use of AI in this companion repository
+
+The code examples and patterns in this repository have been developed in an AI-assisted environment to improve consistency, simplicity, clarity and their effectiveness as instructional tools.
+
+AI has been used to support code development, refinement, inline documentation and the exploration of alternative implementation approaches to address, as much as possible, the lowest denominator with the vanilla-est of vanilla implementations. 
+
+The examples are deliberately designed to illustrate specific concepts and techniques without introducing unnecessary complexity. They are educational resources rather than production-ready solutions and should be evaluated within the context of their intended use.
+
+While care has been taken to follow relevant accessibility standards and established best practices, the examples may contain bugs that have not yet been picked up. 
+
+Appropriate testing, including testing with assistive technologies and users with disabilities, remains an essential part of real-world implementation.
+
+## Feedback and contributions
+
+This repository is intended to be a living educational resource, open to refinement and continuous improvement. 
+
+If you identify an issue, an accessibility barrier, an inconsistency, or an opportunity to improve an example, please feel free to open an issue or submit a pull request.
+
+Feedback is particularly welcome on:
+
+- Behavior across browsers and assistive technologies.
+- Simplicity, clarity and consistency of the code.
+- Accuracy and clarity of the accompanying markdown documentation.
+- Alternative implementation approaches and their trade-offs.
+- Opportunities to improve the instructional value of the examples.
+
+When reporting an issue, please include relevant context, such as the browser, assistive technology, expected behavior and observed behavior, where applicable.
+
+Contributions should respect the educational purpose of the repository, favouring clear, accessible and maintainable solutions over unnecessary complexity.
+
+Remember, there are millions of developers out there. Some are just starting, others are what we used to call coding ninjas, and the rest of us are somewhere in between.
+
+The aim is to make accessibility easier to understand, learn and implement, regardless of experience or technical expertise. Simplicity is a deliberate design choice, not a lack of sophistication.
+
+Constructive feedback, alternative perspectives and evidence-based challenges are always welcome. Accessibility is an ongoing practice, and these examples are no exception.
+
 ## Pre-requisites
 
 This book assumes the following knowledge:
@@ -96,7 +135,4 @@ This book assumes the following knowledge:
 
 This book is for digital product teams working in organizations where accessibility is required or expected, but access to expertise is limited. These include developers, designers, product managers, and technology leaders across public- and private-sector organizations who are familiar with modern web development and care about building the right solution – even in the face of real-world constraints. This book provides practical, sustainable guidance to help them plan, deliver, and maintain accessible web applications and content.
 
-## Feedback
-
-If you spot an issue or have a suggestion, feel free to open an issue. Improvements are always welcome.
 

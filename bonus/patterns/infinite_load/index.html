@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <title>Accessible Load more example</title>
+    <meta name="description" content="Pagina focandi indicati">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/load-more.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Primarium">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Insurance</a></li>
+          <li><a href="#">Contact us</a></li>
+        </ul>
+      </nav>
+      <h1>Pets and more</h1>
+    </header>
+    <main class="load-more">
+      <h1 id="top">Search results for "Fluffiest dog"</h1>
+      <p id="count">Showing 5 of 15 results.</p>
+      <ol id="results" aria-busy="false">
+        <li>
+          <h2>Samoyed</h2>
+          <p>A cloud with legs. Occasionally mistaken for a weather event.</p>
+        </li>
+        <li>
+          <h2>Chow Chow</h2>
+          <p>A portable lion with strong opinions and no interest in yours.</p>
+        </li>
+        <li>
+          <h2>Pomeranian</h2>
+          <p>90% fluff, 10% dog, 100% convinced it owns the house.</p>
+        </li>
+        <li>
+          <h2>Keeshond</h2>
+          <p>Looks permanently surprised by the sheer volume of its own fur.</p>
+        </li>
+        <li>
+          <h2>Old English Sheepdog</h2>
+          <p>A walking carpet. Nobody is entirely sure where the eyes are.</p>
+        </li>
+      </ol>
+      <button id="more" class="button-primary" type="button" hidden>Load more results</button>
+      <p id="status" class="status" role="status"></p>
+      <div id="demo" hidden>
+        <label>
+          <input id="fail" type="checkbox">Simulate a failure on the next request
+        </label>
+      </div>
+      <noscript>
+        <p>This demonstration requires JavaScript to load additional results.</p>
+      </noscript>
+    </main>
+    <footer>
+      <a href="#top">Back to top of results</a>
+    </footer>
+  </body>
+</html>
