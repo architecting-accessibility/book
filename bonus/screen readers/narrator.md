@@ -49,4 +49,6 @@ Keyboard only web browsing on Windows 11:
 
 **Check:** Listen for the control name, role, state, value, required status and errors where applicable. Custom widgets may need different keys.
 
-**Sources:** [Microsoft Scan mode](https://support.microsoft.com/en-us/accessibility/windows/narrator/chapter-3-using-scan-mode) · [Narrator commands](https://support.microsoft.com/en-us/accessibility/windows/narrator/appendix-b-narrator-keyboard-commands-and-touch-gestures) (checked 26 November 2026).
+**Sources:** (checked 26 November 2026)
+- [Microsoft Scan mode](https://support.microsoft.com/en-us/accessibility/windows/narrator/chapter-3-using-scan-mode)
+- [Narrator commands](https://support.microsoft.com/en-us/accessibility/windows/narrator/appendix-b-narrator-keyboard-commands-and-touch-gestures)

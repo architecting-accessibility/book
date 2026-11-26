@@ -42,4 +42,8 @@ Keyboard only web browsing on macOS with Safari:
 
 **Check:** Listen for the control name, role, state, value, required status and errors where applicable. Custom widgets may need different keys.
 
-**Sources:** [Apple navigation commands](https://support.apple.com/guide/voiceover/cpvokys04/mac) · [Apple rotor guide](https://support.apple.com/guide/voiceover/mchlp2719/mac) · [Apple reading guide](https://support.apple.com/en-ie/guide/voiceover/vo2706/10/mac/27) · [Apple keyboard interaction](https://support.apple.com/guide/voiceover/control-your-mac-with-keyboard-commands-vo2681/mac) (checked 26 November 2026).
+**Sources:** (checked 26 November 2026) 
+- [Apple navigation commands](https://support.apple.com/guide/voiceover/cpvokys04/mac) 
+- [Apple rotor guide](https://support.apple.com/guide/voiceover/mchlp2719/mac) 
+- [Apple reading guide](https://support.apple.com/en-ie/guide/voiceover/vo2706/10/mac/27) 
+- [Apple keyboard interaction](https://support.apple.com/guide/voiceover/control-your-mac-with-keyboard-commands-vo2681/mac)

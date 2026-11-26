@@ -50,4 +50,7 @@ Keyboard only web browsing on Linux (GNOME):
 
 **Check:** Listen for the control name, role, state, value, required status and errors where applicable. Custom widgets may need different keys.
 
-**Sources:** [GNOME structural navigation](https://help.gnome.org/orca/commands_structural_navigation.html) · [GNOME reading commands](https://help.gnome.org/orca/commands_reading.html) · [GNOME Orca modifier](https://help.gnome.org/orca/howto_the_orca_modifier.html) (checked 26 November 2026).
+**Sources:** (checked 26 November 2026) 
+- [GNOME structural navigation](https://help.gnome.org/orca/commands_structural_navigation.html) 
+- [GNOME reading commands](https://help.gnome.org/orca/commands_reading.html) 
+- [GNOME Orca modifier](https://help.gnome.org/orca/howto_the_orca_modifier.html)

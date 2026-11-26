@@ -48,4 +48,5 @@ Keyboard only web browsing on Windows:
 
 **Check:** Listen for the control name, role, state, value, required status and errors where applicable. Custom widgets may need different keys.
 
-**Sources:** [NV Access user guide](https://api.nvaccess.org/documentation/userGuide.html) (checked 26 November 2026).
+**Sources:** (checked 26 November 2026)
+- [NV Access user guide](https://api.nvaccess.org/documentation/userGuide.html)

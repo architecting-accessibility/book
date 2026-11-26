@@ -50,4 +50,5 @@ Keyboard only web browsing on Windows:
 
 **Check:** Listen for the control name, role, state, value, required status and errors where applicable. Custom widgets may need different keys.
 
-**Sources:** [Freedom Scientific JAWS hotkeys](https://www.freedomscientific.com/training/jaws/hotkeys/) (checked 26 November 2026).
+**Sources:** (checked 26 November 2026)
+- [Freedom Scientific JAWS hotkeys](https://www.freedomscientific.com/training/jaws/hotkeys/) 
