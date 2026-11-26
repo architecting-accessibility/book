@@ -33,7 +33,7 @@ The repository provides code examples (organized by chapter), guides, helper scr
 
 - `bonus` - Supplementary materials that extend the content of the book, including:
   - `patterns` - Additional UI patterns not directly covered in the book, with implementation details and accessibility considerations.
-  - `cheat sheets` - Screen reader cheat sheets covering NVDA, JAWS, VoiceOver, Narrator and Orca.
+  - `screen readers` - Screen reader cheat sheets covering NVDA, JAWS, VoiceOver, Narrator and Orca.
 
 ### Disclaimer
 
