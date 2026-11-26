@@ -1,15 +1,16 @@
 # Narrator - keyboard cheat sheet
 
-Keyboard only web browsing on Windows 11.
+Keyboard only web browsing on Windows 11:
 - `Narrator` key = `Caps Lock` or `Insert`.
 - Add `Shift` to reverse direction.
+- Single-letter quick keys require **Scan mode** to be active.
 
 ## Navigation
 
 | Action | Shortcut |
 | --- | --- |
 | Next / previous focusable item | `Tab` / `Shift+Tab` |
-| Heading / specific level | `H` / `1`–`6` |
+| Heading / specific level | `H` / `1`-`6` |
 | Link / landmark | `K` / `D` |
 | List / list item | `L` / `I` |
 | Table / graphic | `T` / `G` |
@@ -24,7 +25,8 @@ Keyboard only web browsing on Windows 11.
 | Current item | `Narrator+Tab` |
 | Current line / word | `Narrator+I` / `Narrator+K` |
 | Current paragraph | `Narrator+Ctrl+K` |
-| Next / previous line | `Down` / `Up` |
+| Next / previous item or paragraph (Scan mode) | `Down` / `Up` |
+| Next / previous line (Scan mode) | `Ctrl+Down` / `Ctrl+Up` |
 | Next / previous word | `Ctrl+Right` / `Ctrl+Left` |
 | Next / previous character | `Right` / `Left` |
 | Start / end of page | `Ctrl+Home` / `Ctrl+End` |
@@ -34,9 +36,9 @@ Keyboard only web browsing on Windows 11.
 
 | Action | Shortcut |
 | --- | --- |
-| Form field / edit field | `F` / `E` |
-| Button / checkbox | `B` / `X` |
-| Radio / combo box | `R` / `C` |
+| Form field / edit field (Scan mode) | `F` / `E` |
+| Button / checkbox (Scan mode) | `B` / `X` |
+| Radio / combo box (Scan mode) | `R` / `C` |
 | Enter text | Focus edit field; Scan mode normally turns off automatically |
 | Resume Scan mode | `Narrator+Space` if needed |
 | Next / previous focusable control | `Tab` / `Shift+Tab` |

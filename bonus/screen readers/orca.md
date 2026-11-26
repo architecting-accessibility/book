@@ -1,9 +1,10 @@
 # Orca - keyboard cheat sheet
 
 Keyboard only web browsing on Linux (GNOME):
-- `Orca` key = `Insert` or `Numpad 0` (desktop), `Caps Lock` (laptop). 
-- `KP` = numeric keypad. 
+- `Orca` key = `Insert` or `Numpad 0` (desktop), `Caps Lock` (laptop).
+- `KP` = numeric keypad.
 - Add `Shift` to reverse quick keys.
+- Single-letter quick keys require **Browse mode** (structural navigation) to be active.
 
 ## Navigation
 
@@ -23,7 +24,7 @@ Keyboard only web browsing on Linux (GNOME):
 | Action | Shortcut |
 | --- | --- |
 | Read continuously | `KP Plus` (desktop); `Orca+Semicolon` (laptop) |
-| Current location / control | `KP Enter` (desktop); `Orca+Return` (laptop) |
+| Where Am I (current control/location) | `KP Enter` (desktop); `Orca+Return` (laptop) |
 | Next / previous line | `Down` / `Up` |
 | Next / previous word | `Ctrl+Right` / `Ctrl+Left` |
 | Next / previous character | `Right` / `Left` |
@@ -34,9 +35,9 @@ Keyboard only web browsing on Linux (GNOME):
 
 | Action | Shortcut |
 | --- | --- |
-| Form field / edit field | `F` / `E` |
-| Button / checkbox | `B` / `X` |
-| Radio / combo box | `R` / `C` |
+| Form field / edit field (Browse mode) | `F` / `E` |
+| Button / checkbox (Browse mode) | `B` / `X` |
+| Radio / combo box (Browse mode) | `R` / `C` |
 | Form fields list | `Alt+Shift+F` |
 | Toggle Browse / Focus mode | `Orca+A` |
 | Enter text | Focus field, switch to Focus mode if needed, type |

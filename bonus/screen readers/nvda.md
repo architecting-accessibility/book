@@ -1,15 +1,16 @@
 # NVDA - keyboard cheat sheet
 
-Keyboard only web browsing on Windows 
-- `NVDA` key = `Insert` (or configured `Caps Lock`). 
+Keyboard only web browsing on Windows:
+- `NVDA` key = `Insert` (or configured `Caps Lock`).
 - Add `Shift` to reverse direction.
+- Single-letter quick keys require **Browse mode** to be active.
 
 ## Navigation
 
 | Action | Shortcut |
 | --- | --- |
 | Next / previous focusable item | `Tab` / `Shift+Tab` |
-| Heading / specific level | `H` / `1`–`6` |
+| Heading / specific level | `H` / `1`-`6` |
 | Link / landmark | `K` / `D` |
 | List / list item | `L` / `I` |
 | Table / graphic | `T` / `G` |
@@ -33,9 +34,9 @@ Keyboard only web browsing on Windows
 
 | Action | Shortcut |
 | --- | --- |
-| Form field / edit field | `F` / `E` |
-| Button / checkbox | `B` / `X` |
-| Radio / combo box | `R` / `C` |
+| Form field / edit field (Browse mode) | `F` / `E` |
+| Button / checkbox (Browse mode) | `B` / `X` |
+| Radio / combo box (Browse mode) | `R` / `C` |
 | Toggle Browse / Focus mode | `NVDA+Space` |
 | Enter text | Focus edit field; `Enter` if needed, then type |
 | Return to Browse mode | `Esc` if automatically entered; otherwise `NVDA+Space` |

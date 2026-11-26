@@ -1,7 +1,7 @@
 # VoiceOver - keyboard cheat sheet
 
-Keyboard only web browsing on macOS with Safari:  
-- `VO` key = `Control+Option` or `Caps Lock`. 
+Keyboard only web browsing on macOS with Safari:
+- `VO` key = `Control+Option` or `Caps Lock`.
 - Some keyboards require `Fn` for function keys.
 
 ## Navigation
@@ -10,7 +10,7 @@ Keyboard only web browsing on macOS with Safari:
 | --- | --- |
 | Turn VoiceOver on / off | `Command+F5` |
 | Next / previous item | `VO+Right` / `VO+Left` |
-| Next / previous focusable item | `Tab` / `Shift+Tab` (browser settings apply) |
+| Next / previous focusable item | `Tab` / `Shift+Tab` (requires Safari Settings > Advanced > *Press Tab to highlight each item on a webpage*; otherwise `Option+Tab`) |
 | Open rotor | `VO+U` |
 | Choose rotor category | `Left` / `Right` (headings, links, landmarks, forms, tables, etc.) |
 | Choose rotor item | `Up` / `Down`, then `Return` |
@@ -42,4 +42,4 @@ Keyboard only web browsing on macOS with Safari:
 
 **Check:** Listen for the control name, role, state, value, required status and errors where applicable. Custom widgets may need different keys.
 
-**Sources:** [Apple navigation commands](https://support.apple.com/guide/voiceover/cpvokys04/mac) · [Apple rotor guide](https://support.apple.com/guide/voiceover/mchlp2719/mac) · [Apple reading guide](https://support.apple.com/en-ie/guide/voiceover/vo2706/10/mac/27) · [Apple keyboard interaction](https://support.apple.com/guide/voiceover/control-your-mac-with-keyboard-commands-vo2681/mac) (checked 26 November 2026). 
+**Sources:** [Apple navigation commands](https://support.apple.com/guide/voiceover/cpvokys04/mac) · [Apple rotor guide](https://support.apple.com/guide/voiceover/mchlp2719/mac) · [Apple reading guide](https://support.apple.com/en-ie/guide/voiceover/vo2706/10/mac/27) · [Apple keyboard interaction](https://support.apple.com/guide/voiceover/control-your-mac-with-keyboard-commands-vo2681/mac) (checked 26 November 2026).
