@@ -2,6 +2,8 @@
 
 # Architecting Accessibility - Companion Code
 
+>Get the book: [*Architecting Accessibility*](https://www.manning.com/books/architecting-accessibility) - the web beyond conformance.
+
 This repository contains code examples, templates, and guides accompanying the book [*Architecting Accessibility*](https://www.manning.com/books/architecting-accessibility) by [Chris Porter](https://www.um.edu.mt/profile/chrisporter) and published by [Manning Publications Co.](https://www.manning.com/).
 
 > Before building or acquiring technology, pause and think about the people who will use it. Every small detail can make a big difference in someone's life.
