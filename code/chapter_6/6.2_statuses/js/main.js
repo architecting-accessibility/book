@@ -2,35 +2,41 @@ const form = document.querySelector("#application-form");
 const submitButton = form.querySelector("button[type='submit']");
 const toast = document.querySelector("#toast");
 const toastMessage = document.querySelector("#toast-message");
+// Uncomment the line below for 6.2_end.html
+//const toastStatus = document.querySelector("#toast-status");
 const dismissButton = document.querySelector("#dismiss-toast");
 
 let toastTimeout;
 
 function showToast(message) {
     toastMessage.textContent = message;
+    // Uncomment the line below for 6.2_end.html
+    //toastStatus.textContent = message;
+
     if (!toast.matches(":popover-open")) {
         toast.showPopover();
     }
+
     toast.classList.add("is-visible");
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(function () {
-        hideToast();
-    }, 4000);
 }
+
 
 function hideToast() {
-    clearTimeout(toastTimeout);
     toast.classList.remove("is-visible");
 
-    //This allows a transition animation to complete first (when allowed).
-    toast.addEventListener("transitionend", function () {
-        if (toast.matches(":popover-open")) {
-            toast.hidePopover();
-        }
-    }, { once: true });
+    if (toast.matches(":popover-open")) {
+        toast.hidePopover();
+    }
+
+    // Return focus to an available form control.
+    if (submitButton.disabled) {
+        form.querySelector("#name").focus();
+    } else {
+        submitButton.focus();
+    }
 }
 
-//Mimicking server side processing
+// Mimicking server side processing
 form.addEventListener("submit", function (event) {
     event.preventDefault();
 

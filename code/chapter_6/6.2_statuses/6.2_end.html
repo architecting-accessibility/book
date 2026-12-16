@@ -44,10 +44,16 @@
                     Submit
                 </button>
             </form>
-            <!-- The live region must be added to the DOM before messages are added to it. -->
-            <div id="toast" class="toast" popover="manual" role="status">
+            
+            <!-- The visual toast component -->
+            <div id="toast" class="toast" popover="manual">
                 <span id="toast-message"></span>
+                <button type="button" id="dismiss-toast">Dismiss</button>
             </div>
+            
+            <!-- The live region must be persistently present in the DOM for screen reader announcements. -->
+            <!-- Uncomment any lines of code in main.js for this to work -->
+            <div id="toast-status" class="visually-hidden" role="status"></div>
         </section>
     </main>
     <footer>
