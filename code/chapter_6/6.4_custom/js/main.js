@@ -21,15 +21,10 @@ function openList() {
 }
 
 function closeList() {
+    setActiveOption(-1);
+
     listbox.hidden = true;
     input.setAttribute("aria-expanded", "false");
-    input.removeAttribute("aria-activedescendant");
-
-    options.forEach(option => {
-        option.setAttribute("aria-selected", "false");
-    });
-
-    activeIndex = -1;
 }
 
 function showAllOptions() {
@@ -75,6 +70,17 @@ function setActiveOption(index) {
     });
 }
 
+function openAvailableOptions() {
+    if (!listbox.hidden) return;
+
+    if (input.value.trim() === "") {
+        showAllOptions();
+        openList();
+    } else {
+        filterOptions();
+    }
+}
+
 function filterOptions() {
     const query = input.value.trim().toLowerCase();
 
@@ -92,11 +98,6 @@ function filterOptions() {
 
     const count = visibleOptions.length;
 
-    status.textContent =
-        count === 0
-            ? "No suggestions available."
-            : `${count} suggestion${count === 1 ? "" : "s"} available.`;
-
     if (count > 0) {
         openList();
     } else {
@@ -104,7 +105,8 @@ function filterOptions() {
     }
 }
 
-function selectOption(option) {
+function acceptOption(option) {
+    selectedOption = option;
     input.value = option.textContent.trim();
     closeList();
     input.focus();
@@ -127,32 +129,34 @@ input.addEventListener("input", () => {
  * Clicking or tapping the input opens the complete list when
  * no filtered results are currently displayed.
  */
-input.addEventListener("pointerdown", () => {
-    if (listbox.hidden) {
-        if (input.value.trim() === "") {
-            showAllOptions();
-        } else {
-            filterOptions();
-        }
-
-        openList();
-    }
+input.addEventListener("click", () => {
+    openAvailableOptions();
 });
 
+// Handle keyboard navigation and selection
 input.addEventListener("keydown", event => {
+    /*
+     * Close the listbox without interfering with native focus navigation.
+     */
+    if (event.key === "Tab") {
+        closeList();
+        return;
+    }
+
+    /*
+     * Return visual and programmatic focus to the input when navigating within its text.
+     */
+    if (["ArrowLeft", "ArrowRight", "Home", "End"]
+        .includes(event.key)) {
+        setActiveOption(-1);
+        return;
+    }
+
     switch (event.key) {
         case "ArrowDown":
             event.preventDefault();
 
-            if (listbox.hidden) {
-                if (input.value.trim() === "") {
-                    showAllOptions();
-                } else {
-                    filterOptions();
-                }
-
-                openList();
-            }
+            openAvailableOptions();
 
             if (visibleOptions.length > 0) {
                 const nextIndex =
@@ -167,15 +171,7 @@ input.addEventListener("keydown", event => {
         case "ArrowUp":
             event.preventDefault();
 
-            if (listbox.hidden) {
-                if (input.value.trim() === "") {
-                    showAllOptions();
-                } else {
-                    filterOptions();
-                }
-
-                openList();
-            }
+            openAvailableOptions();
 
             if (visibleOptions.length > 0) {
                 const previousIndex =
@@ -190,7 +186,7 @@ input.addEventListener("keydown", event => {
         case "Enter":
             if (!listbox.hidden && activeIndex >= 0) {
                 event.preventDefault();
-                selectOption(visibleOptions[activeIndex]);
+                acceptOption(visibleOptions[activeIndex]);
             }
             break;
 
@@ -200,49 +196,54 @@ input.addEventListener("keydown", event => {
                 closeList();
             }
             break;
-
-        case "Tab":
-            closeList();
-            break;
     }
 });
 
 /*
- * Handle mouse, touch, and pen selection before the input can
- * lose focus and close the popup.
+ * Prevent a primary mouse press on an option from moving DOM focus away from the input.
+ * Do not select the option at this point.
  */
 listbox.addEventListener("pointerdown", event => {
     const option = event.target.closest('[role="option"]');
 
-    if (!option || option.hidden) return;
+    if (!option || option.hidden || listbox.hidden) return;
 
-    event.preventDefault();
-    selectOption(option);
-});
-
-/*
- * Update the visual active state when a pointer moves over
- * an option. This does not move DOM focus from the input.
- */
-listbox.addEventListener("pointermove", event => {
-    const option = event.target.closest('[role="option"]');
-
-    if (!option || option.hidden) return;
-
-    const index = visibleOptions.indexOf(option);
-
-    if (index >= 0 && index !== activeIndex) {
-        setActiveOption(index);
+    if (event.pointerType === "mouse" && event.button === 0) {
+        event.preventDefault();
     }
 });
 
 /*
- * Delay closing so pointer interaction with an option can finish.
+ * Select an option on activation, allowing users to cancel an accidental pointer action.
  */
-input.addEventListener("blur", () => {
-    window.setTimeout(() => {
-        if (!input.matches(":focus")) {
-            closeList();
-        }
-    }, 0);
+listbox.addEventListener("click", event => {
+    const option = event.target.closest('[role="option"]');
+
+    if (!option || option.hidden || listbox.hidden) return;
+
+    acceptOption(option);
+});
+
+/*
+ * Close the listbox when focus moves outside the combobox.
+ */
+document.addEventListener("focusin", event => {
+    if (
+        event.target !== input &&
+        !listbox.contains(event.target)
+    ) {
+        closeList();
+    }
+});
+
+/*
+ * Close the listbox when the user clicks or taps outside the combobox.
+ */
+document.addEventListener("click", event => {
+    if (
+        event.target !== input &&
+        !listbox.contains(event.target)
+    ) {
+        closeList();
+    }
 });

@@ -212,21 +212,20 @@ label {
 }
 
 [role="option"]:hover {
-    background: #e8f2ff;
+    background-color: #e8f2ff;
 }
 
 [role="option"].active {
-    color: #fff;
-    background: #005fcc;
+    background-color: #e8f2ff;
+    outline: 2px solid #005fcc;
+    outline-offset: -2px;
 }
 
 [role="option"][aria-selected="true"] {
+    background-color: #e8f2ff;
+    outline: 2px solid #005fcc;
     font-weight: 700;
-}
-
-[role="option"].active[aria-selected="true"] {
-    color: #fff;
-    background: #005fcc;
+    outline-offset: -2px;
 }
 
 [hidden] {
