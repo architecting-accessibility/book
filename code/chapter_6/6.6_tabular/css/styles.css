@@ -166,9 +166,17 @@ tbody th {
     padding-bottom: 10px;
 }
 
+#multi-select[aria-pressed="true"] {
+    background: var(--brand);
+    color: var(--highlight);
+    text-decoration: underline;
+}
+
 [role="grid"] {
     width: 100%;
     border-collapse: collapse;
+    /* Prevent native text selection within the interactive grid - copy/paste is still possible */
+    user-select: none; 
 }
 
 [role="grid"] th,
@@ -179,15 +187,16 @@ tbody th {
     white-space: nowrap;
 }
 
+/* Selected cells */
+[role="grid"] [aria-selected="true"] {
+    background: var(--primary);
+    color: var(--highlight);
+}
+
 /* Keyboard focus */
 [role="grid"] [tabindex]:focus {
     outline: 3px solid currentColor;
     outline-offset: -3px;
-}
-
-/* Selected cells */
-[role="grid"] [aria-selected="true"] {
-    background: #dbeafe;
 }
 
 /* Forms */

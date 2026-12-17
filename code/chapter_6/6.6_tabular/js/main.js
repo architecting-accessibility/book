@@ -1,12 +1,12 @@
 const grid = document.querySelector("#orders-grid");
 const selectAllButton = document.querySelector("#select-all"); 
+const multiSelectButton = document.querySelector("#multi-select");
 const deselectAllButton = document.querySelector("#deselect-all");
 const copyButton = document.querySelector("#copy-selection");
 const rows = Array.from(
     grid.querySelectorAll("tbody tr")
 );
 const PAGE_SIZE = 10;
-var isDragging = false;
 
 /*
  * Remember where a Shift + Arrow selection started.
@@ -173,16 +173,21 @@ function selectRange(startCell, endCell) {
     }
 }
 
+/*
+ * Toggle the selection state of a cell without affecting other selected cells.
+ */
+function toggleSelected(cell) {
+    const isSelected =
+        cell.getAttribute("aria-selected") === "true";
+
+    setSelected(cell, !isSelected);
+}
+
 
 /*
- * Copy the selected cells as tab-separated
- * text.
+ * Copy the selected cells as tab-separated text.
  *
- * Tabs separate columns.
- * New lines separate rows.
- *
- * This means the result can be pasted into
- * spreadsheet applications.
+ * Tabs separate columns. New lines separate rows. In turn, the data can be pasted into spreadsheet applications.
  */
 function copySelectedCells() {
     const selectedCells = Array.from(
@@ -300,8 +305,7 @@ function copySelectedCells() {
     navigator.clipboard.writeText(text);
 }
 
-
-
+// Datagrid events
 grid.addEventListener(
     "keydown",
     function (event) {
@@ -410,6 +414,28 @@ grid.addEventListener(
             return;
         }
 
+        /*
+        * Space
+        *
+        * Toggle the focused cell without affecting
+        * other selected cells.
+        */
+        if (
+            event.key === " " &&
+            !event.ctrlKey &&
+            !event.metaKey &&
+            !event.shiftKey &&
+            !event.altKey
+        ) {
+            event.preventDefault();
+
+            if (!event.repeat) { //prevents the selection state from repeatedly toggling if the user holds down Space.
+                toggleSelected(cell);
+                selectionAnchor = null;
+            }
+
+            return;
+        }
 
         /*
          * Work out where navigation
@@ -572,108 +598,96 @@ grid.addEventListener(
     }
 );
 
+/*
+ * Handle cell, row and column selection.
+ *
+ * Click: select a cell, row or column.
+ * Ctrl/Cmd + click: toggle an individual cell.
+ * Shift + click: select a rectangular range.
+ */
+grid.addEventListener("click", event => {
+    const cell = event.target.closest("th, td");
 
-/* * MOUSE: CLICK A BODY CELL * * Normal click: * select that cell only. * * Ctrl/Cmd + click: * toggle that cell without removing * other selected cells. * * Shift + click: * extend a rectangular selection. */
-grid.addEventListener("click", function (event) {
-    const cell = event.target.closest("tbody th, tbody td");
-    if (!cell) {
-        return;
-    } /* * The mouse-down handler deals with * row headers, so don't repeat it here. */
-    if (cell.matches("tbody th[scope='row']")) {
+    if (!cell) return;
+
+    const multiSelectEnabled = multiSelectButton.getAttribute("aria-pressed") === "true";
+
+    // Column header: select the entire column.
+    if (cell.matches("thead th")) {
+        const columnIndex = cell.cellIndex;
+
+        selectColumn(columnIndex);
+
+        const firstCell = getCells(rows[0])[columnIndex];
+
+        if (firstCell) {
+            selectionAnchor = firstCell;
+            focusCell(firstCell);
+        }
+
         return;
     }
+
+    // Shift + click: select a rectangular range.
     if (event.shiftKey) {
-        const anchor = selectionAnchor || grid.querySelector('tbody [tabindex="0"]') || cell;
+        const anchor =
+            selectionAnchor ||
+            grid.querySelector('tbody [tabindex="0"]') ||
+            cell;
+
         selectRange(anchor, cell);
         selectionAnchor = anchor;
-    } else if (event.ctrlKey || event.metaKey) {
+
+    // Ctrl / Cmd + click: toggle an individual cell.
+    } else if (
+        event.ctrlKey || 
+        event.metaKey || 
+        multiSelectEnabled
+    ) 
+    {
         toggleSelected(cell);
         selectionAnchor = cell;
+
+    //  Row header: select the entire row.
+    } else if (cell.matches("th[scope='row']")) {
+        selectRow(cell.closest("tr"));
+        selectionAnchor = cell;
+
+    // Normal click: select an individual cell.
     } else {
         clearSelection();
         setSelected(cell, true);
         selectionAnchor = cell;
     }
+
     focusCell(cell);
-}); /* * MOUSE: CLICK A COLUMN HEADER * * Clicking a column heading selects * the entire column. */
-grid.addEventListener("click", function (event) {
-    const header = event.target.closest("thead th");
-    if (!header) {
-        return;
-    }
-    const headers = Array.from(grid.querySelectorAll("thead th"));
-    const columnIndex = headers.indexOf(header);
-    selectColumn(columnIndex);
-    const firstCell = getCells(rows[0])[columnIndex];
-    if (firstCell) {
-        selectionAnchor = firstCell;
-        focusCell(firstCell);
-    }
-}); /* * MOUSE: CLICK A ROW HEADER * * Clicking the first cell in a row * selects that entire row. */
-grid.addEventListener("click", function (event) {
-    const rowHeader = event.target.closest("tbody th[scope='row']");
-    if (!rowHeader) {
-        return;
-    }
-    const row = rowHeader.closest("tr");
-    selectRow(row);
-    selectionAnchor = rowHeader;
-    focusCell(rowHeader);
-}); /* * MOUSE: DRAG TO SELECT * * Start the selection on mouse-down. */
-grid.addEventListener("mousedown", function (event) {
-    /* * Only react to the primary * mouse button. */
-    if (event.button !== 0) {
-        return;
-    }
-    const cell = event.target.closest("tbody th, tbody td");
-    if (!cell) {
-        return;
-    } /* * Row headers use their normal * click behaviour instead. */
-    if (cell.matches("tbody th[scope='row']")) {
-        return;
-    } /* * Modifier-click is handled by * the click event. */
-    if (event.shiftKey || event.ctrlKey || event.metaKey) {
-        return;
-    }
-    isDragging = true;
-    dragAnchor = cell;
-    grid.classList.add("is-selecting");
-    clearSelection();
-    setSelected(cell, true);
-    focusCell(cell); /* * Stops native text dragging/ * selection from taking over. */
-    event.preventDefault();
-}); /* * Extend the range as the pointer * enters other cells. */
-grid.addEventListener("mouseover", function (event) {
-    if (!isDragging) {
-        return;
-    }
-    const cell = event.target.closest("tbody th, tbody td");
-    if (!cell) {
-        return;
-    }
-    selectRange(dragAnchor, cell);
-    focusCell(cell);
-}); /* * Finish mouse dragging. */
-document.addEventListener("mouseup", function () {
-    if (!isDragging) {
-        return;
-    }
-    isDragging = false;
-    selectionAnchor = dragAnchor;
-    dragAnchor = null;
-    grid.classList.remove("is-selecting");
-}); /* * MOUSE: SELECT ALL BUTTON */
+});
+
+/* MOUSE: SELECT ALL BUTTON */
 selectAllButton.addEventListener("click", function () {
     selectAll();
-    const currentCell = grid.querySelector('tbody [tabindex="0"]');
-    // if (currentCell) {
-    //     currentCell.focus();
-    // }
 }); 
-/* * MOUSE: DESELECT ALL BUTTON */
+
+/* MOUSE: MULTI-SELECT BUTTON
+ * Enable or disable multiple selection
+ * without requiring a modifier key.
+ */
+multiSelectButton.addEventListener("click", () => {
+    const isPressed =
+        multiSelectButton.getAttribute("aria-pressed") === "true";
+
+    multiSelectButton.setAttribute(
+        "aria-pressed",
+        String(!isPressed)
+    );
+
+    selectionAnchor = null;
+});
+
+/* MOUSE: DESELECT ALL BUTTON */
 deselectAllButton.addEventListener("click", function () { clearSelection(); selectionAnchor = null; });
 
-/* * MOUSE: COPY BUTTON */
+/* MOUSE: COPY BUTTON */
 copyButton.addEventListener("click", function () {
     copySelectedCells();
 });
