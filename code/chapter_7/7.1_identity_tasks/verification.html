@@ -36,17 +36,29 @@
                         <span class="required-text">(required)</span>
                     </label>
                     <p id="otp-error" class="error-message" hidden></p>
-                    <input 
-                        id="verification-code" 
-                        name="verification-code" 
-                        class="otp-input"
-                        type="text" 
-                        inputmode="numeric"
-                        autocomplete="one-time-code"
-                        pattern="[0-9]{6}" 
-                        maxlength="6"
-                        required 
-                        aria-describedby="otp-hint otp-error" />
+
+                    <div class="otp-wrapper">
+                        <input 
+                            id="verification-code" 
+                            name="verification-code" 
+                            class="otp-input"
+                            type="text" 
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            pattern="[0-9]{6}" 
+                            maxlength="6"
+                            required 
+                            aria-describedby="otp-hint otp-error" />
+                            
+                            <div class="otp-slots" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                    </div>
                     <div id="otp-hint" class="hint">
                         Type or paste the 6-digit code sent to your phone. 
                     </div>

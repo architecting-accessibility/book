@@ -113,6 +113,12 @@ section {
 
 /* Forms */
 
+.password-toggle {
+    min-width: min(10rem, 100%);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
 .password-toggle:focus-visible {
     outline: 2px solid var(--brand);
     outline-offset: 2px;
@@ -120,12 +126,15 @@ section {
 
 .password-field {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     align-items: center;
 }
 
 .password-field input {
-    flex: 1;
+    flex: 1 1 12rem;
+    min-width: 0;
+    width: 100%;
 }
 
 /* Since we have our own password reveal toggle, we can hide built-in toggles in Edge */
@@ -314,34 +323,111 @@ button:focus-visible,
     outline-offset: 3px;
 }
 
-/* OTP input */
-.otp-input {
+/* OTP wrapper */
+.otp-wrapper {
     --slot-width: 3.5rem;
     --slot-height: 4.5rem;
     --slot-gap: 0.65rem;
+
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+}
+
+/* OTP input */
+.otp-input {
     width: calc((6 * var(--slot-width)) + (5 * var(--slot-gap)) + 2.5rem);
     height: var(--slot-height);
-    box-sizing: border-box;
     padding-left: calc((var(--slot-width) - 1ch) / 2);
+    padding-right: 0;
     border: 0;
-    outline: 0;
+    border-radius: 0;
     color: var(--brand-light);
-    caret-shape: block;
     caret-color: var(--brand-light);
-    clip-path: inset(0% 10% -10% 1%);
+    caret-shape: block;
     font-family: monospace;
     font-size: 2rem;
-    line-height: var(--slot-height);
+    line-height: normal;
     letter-spacing: calc(var(--slot-width) + var(--slot-gap) - 1ch);
+
     background:
         repeating-linear-gradient(to right,
             var(--brand) 0,
             var(--brand) var(--slot-width),
             transparent var(--slot-width),
             transparent calc(var(--slot-width) + var(--slot-gap)));
+
     background-size:
         calc((6 * var(--slot-width)) + (5 * var(--slot-gap))) 100%;
     background-repeat: no-repeat;
+}
+
+/* Decorative OTP slot borders */
+.otp-slots {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: grid;
+    grid-template-columns: repeat(6, var(--slot-width));
+    gap: var(--slot-gap);
+
+    pointer-events: none;
+}
+
+.otp-slots span {
+    height: var(--slot-height);
+    border: 2px dotted white;
+    outline: 2px dotted black;
+    outline-offset: -4px;
+}
+
+/* OTP input in forced-colors mode -
+ specify system colors for input fields (Field)
+ and text color (FieldText) within input fields, borders, and caret
+*/
+@media (forced-colors: active) {
+
+    .otp-slots span {
+        border: 2px dotted FieldText;
+        outline: none;
+    }
+
+    .otp-input {
+        background: Field;
+        color: FieldText;
+        caret-color: FieldText;
+    }
+}
+
+/* Reflow styling - shown as one input field in smaller viewports */
+@media (max-width: 36rem) {
+
+    .otp-wrapper {
+        width: 100%;
+    }
+
+    .otp-slots {
+        display: none;
+    }
+
+    .otp-input {
+        width: 100%;
+        height: auto;
+        min-height: 3rem;
+        padding: 0.75rem;
+
+        border: 2px solid currentColor;
+        border-radius: 0.5rem;
+
+        background: var(--highlight);
+        color: var(--text);
+        caret-color: currentColor;
+
+        font-size: 1.5rem;
+        letter-spacing: 0.2em;
+        line-height: 1.5;
+    }
 }
 
 
